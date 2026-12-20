@@ -83,7 +83,7 @@ $("cfSend").onclick=async()=>{
   if(n.length<2||em.length<5||msg.length<5){out.textContent="Please fill in your name, email, and project outline.";return}
   btn.disabled=true;out.textContent="Sending…";
   try{
-    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:"New portfolio inquiry from "+n,from_name:"xfahadoficial portfolio",name:n,email:em,message:msg,botcheck:""})});
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:40f265ee-5586-40f7-8aa5-6e813970c04b,subject:"New portfolio inquiry from "+n,from_name:"xfahadoficial portfolio",name:n,email:em,message:msg,botcheck:""})});
     const j=await r.json();if(!j.success)throw 0;
     out.textContent="Message sent! Fahad will get back to you soon.";
     $("cfName").value="";$("cfEmail").value="";$("cfMsg").value="";
