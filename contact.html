@@ -9,7 +9,7 @@
 <link rel="icon" href="logo.png" sizes="32x32" type="image/png">
 <link rel="icon" href="logo-large.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="logo-large.png">
-<title>Contact — xfahadoficial</title>
+<title>Contact — xfahadofficial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -21,17 +21,17 @@
 <div class="grain" aria-hidden="true"></div>
 
 <nav class="nav glass" aria-label="Primary navigation">
-  <a class="brand" href="index.html"><img src="logo.png" alt="XFahad Logo" width="30" height="30">xfahadoficial</a>
+  <a class="brand" href="/"><img src="logo.png" alt="XFahad Logo" width="30" height="30">xfahadofficial</a>
   <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="navTabs">Menu</button>
   <div class="tabs" id="navTabs">
-    <a href="index.html">Home</a>
-    <a href="brand.html">Brand Hub</a>
-    <a href="zenitx.html">Zenitx</a>
-    <a href="skills.html">Skills</a>
-    <a href="works.html">Works</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="tools.html">Tools</a>
-    <a href="contact.html" aria-current="page">Contact</a>
+    <a href="/">Home</a>
+    <a href="/brand">Brand Hub</a>
+    <a href="/zenitx">Zenitx</a>
+    <a href="/skills">Skills</a>
+    <a href="/works">Works</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/tools">Tools</a>
+    <a href="/contact" aria-current="page">Contact</a>
   </div>
 </nav>
 
@@ -64,14 +64,14 @@
   <div style="font-weight:700;color:var(--fg);font-size:17px;letter-spacing:-.02em">XFAHAD.</div>
   <div style="margin-top:4px">Designer, Editor &amp; Developer | Owner @zenitxglobal</div>
   <div class="ft-links">
-    <a href="index.html">Home</a>
-      <a href="brand.html">Brand Hub</a>
-      <a href="zenitx.html">Zenitx</a>
-      <a href="skills.html">Skills</a>
-      <a href="works.html">Works</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="tools.html">Tools</a>
-      <a href="contact.html">Contact</a>
+    <a href="/">Home</a>
+      <a href="/brand">Brand Hub</a>
+      <a href="/zenitx">Zenitx</a>
+      <a href="/skills">Skills</a>
+      <a href="/works">Works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/tools">Tools</a>
+      <a href="/contact">Contact</a>
     <a href="https://formsxfahadofficial.netlify.app" target="_blank" rel="noopener">Collab Form ↗</a>
   </div>
   <div>© 2026 FAHAD MANSOORI. ALL RIGHTS RESERVED</div>
@@ -84,7 +84,7 @@ $("cfSend").onclick=async()=>{
   if(n.length<2||em.length<5||msg.length<5){out.textContent="Please fill in your name, email, and project outline.";return}
   btn.disabled=true;out.textContent="Sending…";
   try{
-    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:"New portfolio inquiry from "+n,from_name:"xfahadoficial portfolio",name:n,email:em,whatsapp:wa||"(not provided)",message:msg,botcheck:""})});
+    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:"New portfolio inquiry from "+n,from_name:"xfahadofficial portfolio",name:n,email:em,whatsapp:wa||"(not provided)",message:msg,botcheck:""})});
     const j=await r.json();if(!j.success)throw 0;
     out.textContent="Message sent! Fahad will get back to you soon.";
     $("cfName").value="";$("cfEmail").value="";$("cfWa").value="";$("cfMsg").value="";
