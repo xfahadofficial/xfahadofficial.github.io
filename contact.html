@@ -47,13 +47,15 @@
       <div class="cc glass"><div><span>EMAIL</span><b>xfahadofficial@gmail.com</b></div><button class="cp" data-copy="xfahadofficial@gmail.com">Copy</button></div>
       <div class="cc glass"><div><span>INSTAGRAM</span><b>@xfahadoficial</b></div><a class="cp" href="https://instagram.com/xfahadoficial" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open ↗</a></div>
     </div>
-    <form class="ct-form glass hs" style="--d:.4s" id="contactForm" onsubmit="return false">
+    <form class="ct-form glass hs" style="--d:.4s" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="40f265ee-5586-40f7-8aa5-6e813970c04b">
+      <input type="checkbox" name="botcheck" style="display:none">
       <div class="f-row">
-        <label>Full Name<input id="cfName" maxlength="80" placeholder="Your name"></label>
-        <label>Email Address<input id="cfEmail" type="email" maxlength="120" placeholder="you@example.com"></label>
+        <label>Full Name<input id="cfName" name="name" maxlength="80" placeholder="Your name" required></label>
+        <label>Email Address<input id="cfEmail" name="email" type="email" maxlength="120" placeholder="you@example.com" required></label>
       </div>
-      <label>Project Outline<textarea id="cfMsg" rows="4" maxlength="800" placeholder="Tell me about your website, branding, or video project…"></textarea></label>
-      <button class="go" id="cfSend" type="button">Send Message</button>
+      <label>Project Outline<textarea id="cfMsg" name="message" rows="4" maxlength="800" placeholder="Tell me about your website, branding, or video project…" required></textarea></label>
+      <button class="go" id="cfSend" type="submit">Send Message</button>
       <div id="cmsg" role="status"></div>
     </form>
   </section>
@@ -64,13 +66,13 @@
   <div style="margin-top:4px">Designer, Editor &amp; Developer | Owner @zenitxglobal</div>
   <div class="ft-links">
     <a href="index.html">Home</a>
-      <a href="brand.html">Brand Hub</a>
-      <a href="zenitx.html">Zenitx</a>
-      <a href="skills.html">Skills</a>
-      <a href="works.html">Works</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="tools.html">Tools</a>
-      <a href="contact.html">Contact</a>
+    <a href="brand.html">Brand Hub</a>
+    <a href="zenitx.html">Zenitx</a>
+    <a href="skills.html">Skills</a>
+    <a href="works.html">Works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="tools.html">Tools</a>
+    <a href="contact.html">Contact</a>
     <a href="https://formsxfahadofficial.netlify.app" target="_blank" rel="noopener">Collab Form ↗</a>
   </div>
   <div>© 2026 FAHAD MANSOORI. ALL RIGHTS RESERVED</div>
@@ -78,18 +80,48 @@
 
 <script src="app.js"></script>
 <script>
-$("cfSend").onclick=async()=>{
-  const n=$("cfName").value.trim(),em=$("cfEmail").value.trim(),msg=$("cfMsg").value.trim(),out=$("cmsg"),btn=$("cfSend");
-  if(n.length<2||em.length<5||msg.length<5){out.textContent="Please fill in your name, email, and project outline.";return}
-  btn.disabled=true;out.textContent="Sending…";
-  try{
-    const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:"40f265ee-5586-40f7-8aa5-6e813970c04b",subject:"New portfolio inquiry from "+n,from_name:"xfahadoficial portfolio",name:n,email:em,message:msg,botcheck:""})});
-    const j=await r.json();if(!j.success)throw 0;
-    out.textContent="Message sent! Fahad will get back to you soon.";
-    $("cfName").value="";$("cfEmail").value="";$("cfMsg").value="";
-  }catch(e){out.textContent="Could not send. Please message on WhatsApp 03161008038 or email xfahadofficial@gmail.com."}
-  finally{btn.disabled=false}
-};
+const KEY = "40f265ee-5586-40f7-8aa5-6e813970c04b";
+
+$("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const n = $("cfName").value.trim(),
+        em = $("cfEmail").value.trim(),
+        msg = $("cfMsg").value.trim(),
+        out = $("cmsg"),
+        btn = $("cfSend");
+
+  if (n.length < 2 || em.length < 5 || msg.length < 5) {
+    out.textContent = "Please fill in your name, email, and project outline.";
+    return;
+  }
+
+  btn.disabled = true;
+  out.textContent = "Sending…";
+
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: KEY,
+        subject: "New portfolio inquiry from " + n,
+        from_name: "xfahadoficial portfolio",
+        name: n,
+        email: em,
+        message: msg,
+        botcheck: ""
+      })
+    });
+    const j = await r.json();
+    if (!j.success) throw 0;
+    out.textContent = "Message sent! Fahad will get back to you soon.";
+    $("contactForm").reset();
+  } catch (err) {
+    out.textContent = "Could not send. Please message on WhatsApp 03161008038 or email xfahadofficial@gmail.com.";
+  } finally {
+    btn.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
