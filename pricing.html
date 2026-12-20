@@ -191,8 +191,8 @@ async function send(){
   if(Date.now()-last<60000){m.textContent="Please wait a minute before sending another booking.";return}
   const price=fmt(sel.ts[cur],cur);btn.disabled=true;m.textContent="Sending…";
   try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:"New booking: "+sel.svc+" / "+TN[sel.i]+" / "+price,from_name:"xfahadoficial pricing",name:n,contact:c,service:sel.svc,tier:TN[sel.i],price:price,message:$("fnote").value.trim()||"(no note)",botcheck:""})});
-    const j=await r.json();if(!j.success)throw 0;try{localStorage.setItem("bk_last",String(Date.now()))}catch(e){}done();
-  }catch(e){m.textContent="Could not send. Please message on WhatsApp 03161008038 or email xfahadofficial@gmail.com.";btn.disabled=false}
+    const j=await r.json();if(!j.success)throw j;try{localStorage.setItem("bk_last",String(Date.now()))}catch(e){}done();
+  }catch(e){console.error(e);m.textContent=(e&&e.message?"["+e.message+"] ":"")+"Could not send. Please message on WhatsApp 03161008038 or email xfahadofficial@gmail.com.";btn.disabled=false}
 }
 (function(){function go(){syncCur();render(true)}const man=storedCur();if(man!==null){cur=man;go();return}const c=geoCached();if(c){cur=curOf(c);go();return}geoLookup().then(code=>{if(code)cur=curOf(code);go()})})();
 </script>

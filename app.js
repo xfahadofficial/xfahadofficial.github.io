@@ -1,5 +1,5 @@
 
-const KEY="YOUR_WEB3FORMS_ACCESS_KEY";
+const KEY="40f265ee-5586-40f7-8aa5-6e813970c04b";
 const $=id=>document.getElementById(id);
 function h(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,COARSE=matchMedia("(pointer: coarse)").matches;
