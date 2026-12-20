@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050705">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" href="logo.png" sizes="32x32" type="image/png">
+<link rel="icon" href="logo-large.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="logo-large.png">
+<title>Fahad Mansoori | Designer, Editor & Developer | Owner @zenitxglobal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style id="gh-opening-style">
+  .gh-opening{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    overflow:hidden;
+    background:#050705;
+    clip-path:ellipse(145% 125% at 50% 50%);
+    transition:
+      clip-path .95s cubic-bezier(.16,1,.3,1),
+      transform .95s cubic-bezier(.16,1,.3,1),
+      opacity .55s ease,
+      visibility .55s ease;
+    will-change:clip-path,transform,opacity;
+  }
+  .gh-horizon{
+    position:absolute;
+    inset:0;
+    isolation:isolate;
+    transform:translateY(-100%) scaleY(1.5);
+    opacity:0;
+    filter:blur(15px);
+    transition:transform 2s cubic-bezier(.16,1,.3,1), opacity 2s cubic-bezier(.16,1,.3,1), filter 2s cubic-bezier(.16,1,.3,1);
+    will-change:transform,opacity,filter;
+  }
+  .gh-opening.is-playing .gh-horizon{
+    transform:translateY(-50%) scaleY(1);
+    opacity:1;
+    filter:blur(0);
+  }
+  .gh-arc{
+    position:absolute;
+    inset:0;
+    border-radius:100%;
+    transform:translateY(-40%) scale(var(--arc-scale,1));
+    transition:transform 2s cubic-bezier(.16,1,.3,1) var(--arc-delay,0s);
+    will-change:transform;
+  }
+  .gh-opening.is-playing .gh-arc{
+    transform:translateY(0) scale(var(--arc-scale,1));
+  }
+  .gh-arc--white{
+    --arc-scale:1.32;
+    --arc-delay:1.2s;
+    background:#e9fff2;
+    box-shadow:0 -4px 24px 0 rgba(167,255,208,.75);
+  }
+  .gh-arc--mint{
+    --arc-scale:1.20;
+    --arc-delay:.6s;
+    background:#22c55e;
+    filter:blur(31px);
+  }
+  .gh-arc--emerald{
+    --arc-scale:1.24;
+    --arc-delay:0s;
+    background:#065f46;
+    filter:blur(21px);
+  }
+  .gh-arc--black{
+    --arc-scale:1.20;
+    --arc-delay:0s;
+    background:#050705;
+    filter:blur(51px);
+  }
+  .gh-center{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:26px;
+    padding:0 24px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(14px) scale(.96);
+    transition:opacity .8s ease .45s, transform .9s cubic-bezier(.16,1,.3,1) .45s;
+  }
+  .gh-opening.is-playing .gh-center{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+  .gh-center img{
+    width:204px;
+    height:204px;
+    max-width:58vw;
+    max-height:58vw;
+    border-radius:48px;
+    padding:26px;
+    object-fit:contain;
+    background:rgba(5,7,5,.76);
+    border:1px solid rgba(110,231,183,.34);
+    box-shadow:0 0 90px rgba(34,197,94,.38);
+  }
+  .gh-handle{
+    font-size:clamp(28px,5.2vw,54px);
+    font-weight:700;
+    letter-spacing:.14em;
+    color:#ecfdf5;
+    text-shadow:0 0 36px rgba(34,197,94,.45);
+  }
+  .gh-opening.is-done{
+    clip-path:ellipse(72% 46% at 50% 0%);
+    transform:translateY(-104%);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gh-opening,.gh-horizon,.gh-arc,.gh-center{
+      clip-path:none;
+      transition:opacity .2s ease,visibility .2s ease;
+      filter:none;
+      transform:none;
+      opacity:1;
+    }
+    .gh-opening.is-done{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="gh-opening" id="ghOpening" aria-hidden="true">
+  <div class="gh-horizon">
+    <div class="gh-arc gh-arc--white"></div>
+    <div class="gh-arc gh-arc--mint"></div>
+    <div class="gh-arc gh-arc--emerald"></div>
+    <div class="gh-arc gh-arc--black"></div>
+  </div>
+  <div class="gh-center">
+    <img src="logo.png" alt="Logo">
+    <div class="gh-handle">@xfahadoficial</div>
+  </div>
+</div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav glass" aria-label="Primary navigation">
+  <a class="brand" href="index.html"><img src="logo.png" alt="XFahad Logo" width="30" height="30">xfahadoficial</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="navTabs">Menu</button>
+  <div class="tabs" id="navTabs">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="brand.html">Brand Hub</a>
+    <a href="zenitx.html">Zenitx</a>
+    <a href="skills.html">Skills</a>
+    <a href="works.html">Works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="tools.html">Tools</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow glass hs" style="--d:.05s"><i></i>GLOBAL CREATOR NETWORK · @XFAHADOFFICIAL</span>
+    <h1 class="hs" style="--d:.15s">Fahad Mansoori</h1>
+    <p class="role-typed hs" style="--d:.25s" aria-live="polite">
+      <span id="typedRole">I'm a Designer</span><span class="typed-caret" aria-hidden="true"></span>
+    </p>
+    <p class="sub hs" style="--d:.35s">Delivering high-retention video styling, motion designs, and front-end code with optimized layouts for personal branding <em>globally</em>.</p>
+    <div class="cta-row hs" style="--d:.45s">
+      <a class="btn-p" href="pricing.html">View Pricing &amp; Book</a>
+      <a class="btn-s" href="works.html">Selected Works →</a>
+    </div>
+    <div class="stats hs" style="--d:.55s">
+      <div class="stat glass"><b>4+</b><span>Years Active</span></div>
+      <div class="stat glass"><b>550+</b><span>Global Clients</span></div>
+      <div class="stat glass"><b>95%</b><span>Success Rate</span></div>
+    </div>
+  </section>
+
+  <section class="home-sec">
+    <div class="mini-head">
+      <h2>What I Build</h2>
+      <a href="skills.html">All Skills →</a>
+    </div>
+    <div class="home-grid-3">
+      <article class="card glass">
+        <span class="svc-num">01 · UI &amp; BRANDING</span>
+        <h3 class="cn">Identity &amp; Interfaces</h3>
+        <p class="cd">Clean visual systems, logos, brand guidelines, and glassmorphic web layouts built to convert.</p>
+      </article>
+      <article class="card glass">
+        <span class="svc-num">02 · MOTION &amp; EDITING</span>
+        <h3 class="cn">High-Retention Cuts</h3>
+        <p class="cd">Kinetic typography, pacing, sound design, and short/long-form edits engineered for watch time.</p>
+      </article>
+      <article class="card glass">
+        <span class="svc-num">03 · FRONT-END CODE</span>
+        <h3 class="cn">Interactive Web Builds</h3>
+        <p class="cd">Fast, responsive front-end engineering with WebGL backdrops, smooth transitions, and SEO structure.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="home-sec">
+    <div class="mini-head">
+      <h2>Workflow</h2>
+      <a href="zenitx.html">Zenitx Global →</a>
+    </div>
+    <div class="proc-list">
+      <div class="proc-step glass"><b>STEP 01</b><h3>Brief &amp; Audit</h3><p>Scope, references, target audience, and timeline locked in.</p></div>
+      <div class="proc-step glass"><b>STEP 02</b><h3>Direction</h3><p>Visual concepts, pacing drafts, or wireframes shared fast.</p></div>
+      <div class="proc-step glass"><b>STEP 03</b><h3>Production</h3><p>Polished execution across design, motion, and responsive code.</p></div>
+      <div class="proc-step glass"><b>STEP 04</b><h3>Launch</h3><p>Final QA, export/deployment, and post-launch support.</p></div>
+    </div>
+  </section>
+
+  <section class="home-sec">
+    <div class="home-grid-2">
+      <article class="card glass">
+        <span class="kicker">Featured Ecosystem</span>
+        <h3 class="cn">Zenitx Global &amp; Tools</h3>
+        <p class="cd">Explore our agency timeline, collaboration brief form, and curated AI Massive Library.</p>
+        <div class="tag-row">
+          <a class="pill" href="zenitx.html">Zenitx Timeline →</a>
+          <a class="pill" href="tools.html">Tools &amp; AI Library →</a>
+        </div>
+      </article>
+      <article class="card glass">
+        <span class="kicker">Official Socials</span>
+        <h3 class="cn">Connect on @xfahadoficial</h3>
+        <p class="cd">Daily reels, breakdowns, and direct project inquiries across Instagram, WhatsApp, and email.</p>
+        <div class="tag-row">
+          <a class="pill" href="https://instagram.com/xfahadoficial" target="_blank" rel="noopener">Instagram @xfahadoficial ↗</a>
+          <a class="pill" href="contact.html">Contact Page →</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="cta-banner glass">
+      <div>
+        <h2>Ready to start your next project?</h2>
+        <p>Check transparent PKR / AED / USD packages or book a custom build.</p>
+      </div>
+      <div class="cta-row" style="margin-bottom:0">
+        <a class="btn-p" href="pricing.html">Explore Rates</a>
+        <a class="btn-s" href="contact.html">Message Fahad</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="font-weight:700;color:var(--fg);font-size:17px;letter-spacing:-.02em">XFAHAD.</div>
+  <div style="margin-top:4px">Designer, Editor &amp; Developer | Owner @zenitxglobal</div>
+  <div class="ft-links">
+    <a href="index.html">Home</a>
+    <a href="brand.html">Brand Hub</a>
+    <a href="zenitx.html">Zenitx</a>
+    <a href="skills.html">Skills</a>
+    <a href="works.html">Works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="tools.html">Tools</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://formsxfahadofficial.netlify.app" target="_blank" rel="noopener">Collab Form ↗</a>
+  </div>
+  <div>© 2026 FAHAD MANSOORI. ALL RIGHTS RESERVED</div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  const el = document.getElementById("typedRole");
+  if(!el) return;
+  const roles = [
+    "Designer",
+    "Video Editor",
+    "Front-End Developer",
+    "Owner @zenitxglobal"
+  ];
+  const prefix = "I'm a ";
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = prefix + roles.join(" · ");
+    return;
+  }
+  let rIdx = 0, cIdx = 0, deleting = false;
+  function tick(){
+    const current = roles[rIdx];
+    if(!deleting){
+      cIdx++;
+      el.textContent = prefix + current.slice(0, cIdx);
+      if(cIdx === current.length){
+        deleting = true;
+        setTimeout(tick, 1500);
+        return;
+      }
+      setTimeout(tick, 75);
+    } else {
+      cIdx--;
+      el.textContent = prefix + current.slice(0, cIdx);
+      if(cIdx === 0){
+        deleting = false;
+        rIdx = (rIdx + 1) % roles.length;
+        setTimeout(tick, 320);
+        return;
+      }
+      setTimeout(tick, 42);
+    }
+  }
+  setTimeout(tick, 450);
+})();
+</script>
+<script>
+(function(){
+  const el = document.getElementById("ghOpening");
+  if(!el) return;
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){ el.remove(); return; }
+
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-playing")));
+
+  setTimeout(() => {
+    el.classList.add("is-done");
+    setTimeout(() => el.remove(), 1050);
+  }, 2600);
+})();
+</script>
+</body>
+</html>

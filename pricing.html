@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050705">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="icon" href="logo.png" sizes="32x32" type="image/png">
+<link rel="icon" href="logo-large.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="logo-large.png">
+<title>Pricing — xfahadoficial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  html,body{overflow-x:hidden;max-width:100%}
+  .wrap,.sec,#list,.grid{max-width:100%;min-width:0}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+  .seg{max-width:100%;flex-wrap:wrap}
+  .seg button{white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{min-width:0;overflow:hidden}
+  .tr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;width:100%}
+  .tl2{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1 1 auto;text-align:left}
+  .tt{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tp{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+  .ar{flex:0 0 auto}
+  #ov{padding:16px;box-sizing:border-box}
+  #md{max-width:min(540px,100%);width:100%;max-height:88dvh;overflow-y:auto;box-sizing:border-box}
+  @media (max-width:768px){
+    .grid{grid-template-columns:1fr;gap:12px}
+    .nav .tabs{max-width:100%}
+    .tr{padding:12px 14px}
+    .tt{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    footer .ft-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px}
+  }
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav glass" aria-label="Primary navigation">
+  <a class="brand" href="index.html"><img src="logo.png" alt="XFahad Logo" width="30" height="30">xfahadoficial</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="navTabs">Menu</button>
+  <div class="tabs" id="navTabs">
+    <a href="index.html">Home</a>
+    <a href="brand.html">Brand Hub</a>
+    <a href="zenitx.html">Zenitx</a>
+    <a href="skills.html">Skills</a>
+    <a href="works.html">Works</a>
+    <a href="pricing.html" aria-current="page">Pricing</a>
+    <a href="tools.html">Tools</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow glass hs" style="--d:.05s"><i></i>PRICING</span>
+      <h2 class="sec-title hs" style="--d:.15s">Rates</h2>
+      <p class="sec-sub hs" style="--d:.25s">Websites, branding, and video. Pick a tier, then <em>book</em>.</p>
+    </div>
+    <div class="bar hs" style="--d:.35s">
+      <div class="seg glass" id="svcSeg" role="group" aria-label="Service type"><i></i><button data-s="0" aria-pressed="true">Websites</button><button data-s="1" aria-pressed="false">Branding</button><button data-s="2" aria-pressed="false">Video</button></div>
+      <div class="seg glass" id="curSeg" role="group" aria-label="Currency"><i></i><button data-c="0" aria-pressed="true">PKR</button><button data-c="1" aria-pressed="false">AED</button><button data-c="2" aria-pressed="false">USD</button></div>
+    </div>
+    <div id="list"></div>
+    <p style="text-align:center;color:var(--dim);font-size:13.5px;margin-top:20px">Prices are starting points; final quote after a short chat.</p>
+  </section>
+  <div id="ov" role="presentation"><div id="md" role="dialog" aria-modal="true" aria-labelledby="mn"></div></div>
+</main>
+
+<footer>
+  <div style="font-weight:700;color:var(--fg);font-size:17px;letter-spacing:-.02em">XFAHAD.</div>
+  <div style="margin-top:4px">Designer, Editor &amp; Developer | Owner @zenitxglobal</div>
+  <div class="ft-links">
+    <a href="index.html">Home</a>
+      <a href="brand.html">Brand Hub</a>
+      <a href="zenitx.html">Zenitx</a>
+      <a href="skills.html">Skills</a>
+      <a href="works.html">Works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="tools.html">Tools</a>
+      <a href="contact.html">Contact</a>
+    <a href="https://formsxfahadofficial.netlify.app" target="_blank" rel="noopener">Collab Form ↗</a>
+  </div>
+  <div>© 2026 FAHAD MANSOORI. ALL RIGHTS RESERVED</div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const D=[
+  ["WEBSITES",[
+    ["Brochure Site","1–8 pages",[["25K","3,000","$1,000"],["50K","5,500","$3,000"],["80K","8,000","$5,000"]]],
+    ["Custom Business / CMS","Tailored build + CMS",[["80K","8,000","$3,000"],["160K","20,000","$9,000"],["250K+","35,000+","$15,000+"]]],
+    ["E-Commerce Store","Products, cart, payments",[["60K","10,000","$5,000"],["250K","30,000","$15,000"],["500K+","50,000+","$30,000+"]]],
+    ["Custom Web App / Portal","Dashboards, logins, logic",[["200K","50,000","$20,000"],["800K","100,000","$50,000"],["1.5M+","150,000+","$100,000+"]]]
+  ]],
+  ["BRANDING",[
+    ["Logo Only","Mark + vector files",[["5K","2,000","$500"],["15K","4,000","$1,500"],["25K","6,000","$2,500"]]],
+    ["Starter Brand Identity","Logo suite, colors, fonts, social kit",[["40K","5,000","$1,500"],["60K","8,000","$3,000"],["80K","12,000","$5,000"]]],
+    ["Full Brand Identity System","Guidelines, patterns, collateral",[["80K","12,000","$5,000"],["160K","24,000","$12,000"],["250K","35,000","$20,000"]]],
+    ["Strategy-Led Rebrand","Research, naming, rollout",[["300K","35,000","$15,000"],["400K","65,000","$30,000"],["500K+","100,000+","$50,000+"]]]
+  ]],
+  ["VIDEO",[
+    ["Short-form Edit","Reels / TikTok / Shorts, per video",[["2K","150","$50"],["5K","350","$130"],["10K","700","$280"]]],
+    ["YouTube / Long-form Edit","Up to 10 min, per video",[["5K","400","$100"],["12K","900","$280"],["25K","1,800","$550"]]],
+    ["Promo / Ad Video","30–60 sec commercial edit",[["15K","1,500","$500"],["40K","4,000","$1,600"],["80K+","8,000+","$3,500+"]]],
+    ["Motion Graphics","Standalone animation",[["8K","700","$200"],["25K","2,500","$800"],["60K+","6,000+","$2,000+"]]],
+    ["Monthly Video Package","Recurring content retainer",[["20K","1,500","$600"],["50K","4,000","$1,600"],["100K+","8,000+","$3,200+"]]]
+  ]]
+];
+const CUR=["PKR","AED","USD"],TN=["BASIC","PRO","PLUS"],TC=["#A9ABA3","#C8F03A","#F3F4EE"],T0=Date.now();
+function fmt(v,c){return c===2?v:CUR[c]+" "+v}
+function storedCur(){try{const s=localStorage.getItem("cur");if(s==="0"||s==="1"||s==="2")return +s}catch(e){}return null}
+function curOf(c){return c==="PK"?0:c==="AE"?1:2}
+const GEO=[["https://api.country.is/",j=>j.country],["https://get.geojs.io/v1/ip/country.json",j=>Array.isArray(j)?j[0].country:j.country],["https://ipapi.co/json/",j=>j.country_code]];
+function geoCached(){try{const g=JSON.parse(localStorage.getItem("geo")||"null");if(g&&/^[A-Z]{2}$/.test(g.c)&&Date.now()-g.t<216e5)return g.c}catch(e){}return null}
+function geoLookup(){
+  if(!window.Promise||!Promise.any||!window.AbortController)return Promise.resolve(null);
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),1800);
+  return Promise.any(GEO.map(([u,f])=>fetch(u,{signal:ac.signal,cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const c=String(f(j)||"").toUpperCase();if(!/^[A-Z]{2}$/.test(c))throw 0;return c})))
+  .then(c=>{clearTimeout(to);ac.abort();try{localStorage.setItem("geo",JSON.stringify({c:c,t:Date.now()}))}catch(e){}return c},()=>{clearTimeout(to);return null});
+}
+function guessCur(){
+  let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  if(tz==="Asia/Karachi")return 0;if(tz==="Asia/Dubai")return 1;
+  const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]);
+  for(const l of langs){const m=/[-_]([A-Za-z]{2})$/.exec(l||"");if(!m)continue;const c=m[1].toUpperCase();if(c==="PK")return 0;if(c==="AE")return 1;if(c==="US")return 2}
+  return 2;
+}
+let cur=guessCur(),svc=0,sel=null,opener=null;
+const INC={
+"Brochure Site":[["Up to 4 pages","Responsive design","Contact form","Basic SEO","1 revision round"],["Up to 6 pages","Custom design","WhatsApp + contact integration","Speed + SEO setup","2 revision rounds"],["Up to 8 pages","Premium design + animations","Analytics setup","3 revision rounds","1 month support"]],
+"Custom Business / CMS":[["Custom design","Editable CMS","Up to 8 pages","Basic SEO"],["Up to 15 pages","CMS + blog","Integrations","Speed + SEO setup"],["25+ pages","Advanced CMS roles","Multilingual option","Analytics","3 months support"]],
+"E-Commerce Store":[["Up to 20 products","Cart + checkout","1 payment gateway"],["Up to 100 products","2 payment gateways","Order emails","Inventory tracking"],["Unlimited products","Multiple gateways + currencies","Discount codes","Analytics","3 months support"]],
+"Custom Web App / Portal":[["Core-feature MVP","User login","Admin panel"],["Custom features","User roles + dashboards","API integrations","Deployment"],["Advanced logic","Scalable setup","Third-party integrations","Deployment","3 months support"]],
+"Logo Only":[["1 logo concept","2 revisions","PNG + SVG files"],["3 logo concepts","3 revisions","Full vector pack (AI, PDF, SVG, PNG)","Color + mono versions"],["5 logo concepts","Unlimited revisions","Full vector pack","Mini usage sheet","Source files"]],
+"Starter Brand Identity":[["Logo","Color palette","Font pairing","Social profile kit"],["Logo suite","Palette + fonts","Business card + letterhead","10 social templates"],["Logo suite","Palette + fonts","Stationery set","20 social templates","Mini brand guidelines","Email signature"]],
+"Full Brand Identity System":[["Logo suite","Palette + typography","8-page brand guidelines"],["Logo suite","Palette + typography","Patterns + stationery","Social kit","Packaging mockups"],["Logo suite","30-page guidelines book","Patterns + stationery","Packaging + collateral design","Brand asset library"]],
+"Strategy-Led Rebrand":[["Brand audit","Positioning","New logo suite","Brand guidelines"],["Brand audit + positioning","Naming options","Messaging","Logo suite + guidelines","Core collateral"],["Full market research","Naming + tone of voice","Messaging","Logo suite + guidelines","Rollout plan","Launch assets"]],
+"Short-form Edit":[["Up to 60 sec, cuts + captions, music sync (no motion graphics)","1 revision"],["Transitions, animated captions, SFX, color grade","Basic motion graphics (animated text, simple icons)","2 revisions"],["Advanced motion graphics (custom elements, kinetic typography)","Hook design + cover","3 revisions"]],
+"YouTube / Long-form Edit":[["Cuts, audio cleanup, simple titles (no motion graphics)","1 revision"],["B-roll, color grade, sound design, subtitles","Animated lower thirds + titles","2 revisions"],["Full motion graphics package (intro/outro, charts, callouts)","Custom thumbnail + chapters","3 revisions"]],
+"Promo / Ad Video":[["Edit + music + titles, 1 concept","2 revisions"],["Motion graphics (animated text, shapes, logo sting), VO sync, color grade","Vertical + horizontal versions, 3 revisions"],["Custom 2D animation, script/storyboard, sound design","3 aspect ratios, unlimited revisions"]],
+"Motion Graphics":[["Logo animation / animated intro, 5–10 sec","2 revisions"],["Explainer or social animation up to 30 sec, custom illustrations, VO sync","3 revisions"],["60+ sec explainer / product animation, script + storyboard, custom 2D design, sound design","Unlimited revisions"]],
+"Monthly Video Package":[["8 short edits + captions","1 revision each"],["8 shorts + 2 long-form/promo, basic motion graphics in all","Thumbnails + content calendar"],["12+ videos, advanced motion graphics, priority turnaround","Monthly strategy call"]]
+};
+function openM(sv,i,ts,web,btn){
+  sel={svc:sv,i,ts,web};opener=btn;const m=$("md");m.textContent="";m.style.setProperty("--tc",TC[i]);
+  const hd=h("div","mh"),l=h("div");l.appendChild(h("div","mt",TN[i]+" PLAN"));const n=h("div","mn",sv);n.id="mn";l.appendChild(n);l.appendChild(h("div","mp",fmt(ts[cur],cur)));hd.appendChild(l);
+  const x=h("button","x0","×");x.type="button";x.setAttribute("aria-label","Close");x.onclick=close;hd.appendChild(x);m.appendChild(hd);
+  m.appendChild(h("div","lb2","YOU GET"));const u=h("ul","inc");INC[sv][i].concat(web&&i>0?["Domain + hosting (1 year)"]:[]).forEach(t=>u.appendChild(h("li","",t)));m.appendChild(u);
+  if(web&&i===0){m.appendChild(h("div","lb2","NOT INCLUDED"));const e=h("ul","exc");["Domain","Hosting"].forEach(t=>e.appendChild(h("li","",t)));m.appendChild(e)}
+  m.appendChild(h("div","lb2","YOUR DETAILS"));
+  const f=(lab,id,tag,ml)=>{const L=h("label","",lab),el=h(tag);el.id=id;el.maxLength=ml;if(tag==="textarea")el.rows=3;else el.autocomplete=id==="fn"?"name":"off";L.appendChild(el);m.appendChild(L)};
+  f("Your name","fn","input",80);f("WhatsApp number or email","fc","input",120);f("Project note (optional)","fnote","textarea",600);
+  const hp=h("input");hp.id="hp";hp.tabIndex=-1;hp.setAttribute("aria-hidden","true");hp.autocomplete="off";hp.style.cssText="position:absolute;left:-9999px;opacity:0";m.appendChild(hp);
+  const go=h("button","go","Confirm booking");go.id="send";go.type="button";go.onclick=send;m.appendChild(go);
+  const ms=h("div");ms.id="msg";ms.setAttribute("role","status");m.appendChild(ms);
+  $("ov").classList.add("on");document.body.style.overflow="hidden";setTimeout(()=>$("fn").focus(),50);
+}
+function close(){$("ov").classList.remove("on");document.body.style.overflow="";if(opener)opener.focus()}
+$("ov").onclick=e=>{if(e.target===$("ov"))close()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").classList.contains("on"))close()});
+function card(si,r,idx){
+  const n=r[0],d=r[1],ts=r[2],c=h("article","card glass");c.style.setProperty("--i",idx);c.appendChild(h("h3","cn",n));c.appendChild(h("p","cd",d));
+  const rows=h("div","rows");
+  ts.forEach((p,i)=>{const b=h("button","tr tr"+i);b.type="button";b.setAttribute("aria-label",n+", "+TN[i]+" plan, "+fmt(p[cur],cur));
+    const l=h("span","tl2");l.appendChild(h("span","tn",TN[i]));l.appendChild(h("span","tt",INC[n][i][0]));b.appendChild(l);
+    const pr=h("span","tp");if(cur!==2)pr.appendChild(h("span","cu",CUR[cur]));pr.appendChild(h("span","pv",p[cur]));b.appendChild(pr);b.appendChild(h("span","ar","→"));
+    b.onclick=()=>openM(n,i,p,si===0,b);rows.appendChild(b);
+  });
+  c.appendChild(rows);attachTilt(c);return c;
+}
+function render(anim){const L=$("list");L.textContent="";const g=h("div","grid"+(anim?" an":""));D[svc][1].forEach((r,i)=>g.appendChild(card(svc,r,i)));L.appendChild(g)}
+bindSeg("svcSeg","s",v=>{svc=+v;render(true)});
+bindSeg("curSeg","c",v=>{cur=+v;try{localStorage.setItem("cur",String(cur))}catch(e){}render(false)});
+function syncCur(){document.querySelectorAll("#curSeg button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===cur?"true":"false"));placeAll()}
+async function send(){
+  const n=$("fn").value.trim(),c=$("fc").value.trim(),m=$("msg"),btn=$("send");
+  if(n.length<2||c.length<5){m.textContent="Please add your name and a valid contact.";return}
+  const done=()=>{const md=$("md");md.textContent="";const o=h("div","ok");o.appendChild(h("i","","✓"));o.appendChild(h("div","mn","Booking confirmed"));o.appendChild(h("div","ds",sel.svc+" · "+TN[sel.i]+" · "+fmt(sel.ts[cur],cur)));o.appendChild(h("div","ds","You will be contacted soon."));const cl=h("button","go","Close");cl.type="button";cl.style.cssText="width:100%;margin-top:12px";cl.onclick=close;o.appendChild(cl);md.appendChild(o)};
+  if($("hp").value){done();return}
+  if(Date.now()-T0<4000){m.textContent="Please try again in a moment.";return}
+  let last=0;try{last=+localStorage.getItem("bk_last")||0}catch(e){}
+  if(Date.now()-last<60000){m.textContent="Please wait a minute before sending another booking.";return}
+  const price=fmt(sel.ts[cur],cur);btn.disabled=true;m.textContent="Sending…";
+  try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:KEY,subject:"New booking: "+sel.svc+" / "+TN[sel.i]+" / "+price,from_name:"xfahadoficial pricing",name:n,contact:c,service:sel.svc,tier:TN[sel.i],price:price,message:$("fnote").value.trim()||"(no note)",botcheck:""})});
+    const j=await r.json();if(!j.success)throw 0;try{localStorage.setItem("bk_last",String(Date.now()))}catch(e){}done();
+  }catch(e){m.textContent="Could not send. Please message on WhatsApp 03161008038 or email xfahadofficial@gmail.com.";btn.disabled=false}
+}
+(function(){function go(){syncCur();render(true)}const man=storedCur();if(man!==null){cur=man;go();return}const c=geoCached();if(c){cur=curOf(c);go();return}geoLookup().then(code=>{if(code)cur=curOf(code);go()})})();
+</script>
+</body>
+</html>
