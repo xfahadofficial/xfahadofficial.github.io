@@ -10,131 +10,32 @@
 <link rel="icon" href="logo-large.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="logo-large.png">
 <title>Fahad Mansoori | Designer, Editor & Developer | Owner @zenitxglobal</title>
+<meta name="description" content="Designer, Editor &amp; Front-End Developer. Owner @zenitxglobal — high-retention edits, brand systems, and interactive web builds.">
+<link rel="canonical" href="https://xfahadofficial.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="xfahadofficial">
+<meta property="og:url" content="https://xfahadofficial.github.io/">
+<meta property="og:title" content="Fahad Mansoori | Designer, Editor &amp; Developer">
+<meta property="og:description" content="High-retention video edits, brand identity systems, and responsive front-end builds. Owner @zenitxglobal.">
+<meta property="og:image" content="https://xfahadofficial.github.io/og-banner.jpg">
+<meta property="og:image:secure_url" content="https://xfahadofficial.github.io/og-banner.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fahad Mansoori — @xfahadofficial portfolio banner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://xfahadofficial.github.io/">
+<meta name="twitter:title" content="Fahad Mansoori | Designer, Editor &amp; Developer">
+<meta name="twitter:description" content="High-retention video edits, brand identity systems, and responsive front-end builds.">
+<meta name="twitter:image" content="https://xfahadofficial.github.io/og-banner.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Fahad Mansoori","url":"https://xfahadofficial.github.io/","image":"https://xfahadofficial.github.io/og-banner.jpg","jobTitle":"Designer, Editor and Front-End Developer","sameAs":["https://instagram.com/xfahadoficial","https://www.threads.net/@xfahadoficial","https://www.tiktok.com/@xfahad.official","https://youtube.com/@xfahadofficial","https://linkedin.com/in/xfahadofficial"]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<style id="gh-opening-style">
-  .gh-opening{
-    position:fixed;
-    inset:0;
-    z-index:9999;
-    overflow:hidden;
-    background:#050705;
-    clip-path:ellipse(145% 125% at 50% 50%);
-    transition:
-      clip-path .95s cubic-bezier(.16,1,.3,1),
-      transform .95s cubic-bezier(.16,1,.3,1),
-      opacity .55s ease,
-      visibility .55s ease;
-    will-change:clip-path,transform,opacity;
-  }
-  .gh-horizon{
-    position:absolute;
-    inset:0;
-    isolation:isolate;
-    transform:translateY(-100%) scaleY(1.5);
-    opacity:0;
-    filter:blur(15px);
-    transition:transform 2s cubic-bezier(.16,1,.3,1), opacity 2s cubic-bezier(.16,1,.3,1), filter 2s cubic-bezier(.16,1,.3,1);
-    will-change:transform,opacity,filter;
-  }
-  .gh-opening.is-playing .gh-horizon{
-    transform:translateY(-50%) scaleY(1);
-    opacity:1;
-    filter:blur(0);
-  }
-  .gh-arc{
-    position:absolute;
-    inset:0;
-    border-radius:100%;
-    transform:translateY(-40%) scale(var(--arc-scale,1));
-    transition:transform 2s cubic-bezier(.16,1,.3,1) var(--arc-delay,0s);
-    will-change:transform;
-  }
-  .gh-opening.is-playing .gh-arc{
-    transform:translateY(0) scale(var(--arc-scale,1));
-  }
-  .gh-arc--white{
-    --arc-scale:1.32;
-    --arc-delay:1.2s;
-    background:#f3f4ee;
-    box-shadow:0 -4px 24px 0 rgba(200,240,58,.5);
-  }
-  .gh-arc--mint{
-    --arc-scale:1.20;
-    --arc-delay:.6s;
-    background:#c8f03a;
-    filter:blur(31px);
-  }
-  .gh-arc--emerald{
-    --arc-scale:1.24;
-    --arc-delay:0s;
-    background:#788f20;
-    filter:blur(21px);
-  }
-  .gh-arc--black{
-    --arc-scale:1.20;
-    --arc-delay:0s;
-    background:#050705;
-    filter:blur(51px);
-  }
-  .gh-center{
-    position:relative;
-    z-index:2;
-    height:100%;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:26px;
-    padding:0 24px;
-    text-align:center;
-    opacity:0;
-    transform:translateY(14px) scale(.96);
-    transition:opacity .8s ease .45s, transform .9s cubic-bezier(.16,1,.3,1) .45s;
-  }
-  .gh-opening.is-playing .gh-center{
-    opacity:1;
-    transform:translateY(0) scale(1);
-  }
-  .gh-center img{
-    width:204px;
-    height:204px;
-    max-width:58vw;
-    max-height:58vw;
-    border-radius:48px;
-    padding:26px;
-    object-fit:contain;
-    background:rgba(5,7,5,.76);
-    border:1px solid rgba(110,231,183,.34);
-    box-shadow:0 0 90px rgba(34,197,94,.38);
-  }
-  .gh-handle{
-    font-size:clamp(28px,5.2vw,54px);
-    font-weight:700;
-    letter-spacing:.14em;
-    color:#ecfdf5;
-    text-shadow:0 0 36px rgba(34,197,94,.45);
-  }
-  .gh-opening.is-done{
-    clip-path:ellipse(72% 46% at 50% 0%);
-    transform:translateY(-104%);
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-  }
-  @media (prefers-reduced-motion:reduce){
-    .gh-opening,.gh-horizon,.gh-arc,.gh-center{
-      clip-path:none;
-      transition:opacity .2s ease,visibility .2s ease;
-      filter:none;
-      transform:none;
-      opacity:1;
-    }
-    .gh-opening.is-done{transform:none}
-  }
-</style>
+
 </head>
 <body>
 <div class="gh-opening" id="ghOpening" aria-hidden="true">
@@ -240,7 +141,7 @@
         <h3 class="cn">Connect on @xfahadoficial</h3>
         <p class="cd">Daily reels, breakdowns, and direct project inquiries across Instagram, WhatsApp, and email.</p>
         <div class="tag-row">
-          <a class="pill" href="https://instagram.com/xfahadoficial" target="_blank" rel="noopener">Instagram @xfahadoficial ↗</a>
+          <a class="pill" href="https://instagram.com/xfahadoficial" target="_blank" rel="noopener noreferrer">Instagram @xfahadoficial ↗</a>
           <a class="pill" href="/contact">Contact Page →</a>
         </div>
       </article>
@@ -271,7 +172,7 @@
     <a href="/pricing">Pricing</a>
     <a href="/tools">Tools</a>
     <a href="/contact">Contact</a>
-    <a href="https://formsxfahadofficial.netlify.app" target="_blank" rel="noopener">Collab Form ↗</a>
+    <a href="https://formsxfahadofficial.netlify.app" target="_blank" rel="noopener noreferrer">Collab Form ↗</a>
   </div>
   <div>© 2026 FAHAD MANSOORI. ALL RIGHTS RESERVED</div>
 </footer>
@@ -328,10 +229,12 @@
 
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-playing")));
 
+  let seen=false;try{seen=sessionStorage.getItem("ghOpeningSeen")==="1";if(!seen)sessionStorage.setItem("ghOpeningSeen","1")}catch(e){}
+  if(seen){el.remove();return}
   setTimeout(() => {
     el.classList.add("is-done");
-    setTimeout(() => el.remove(), 1050);
-  }, 2600);
+    setTimeout(() => el.remove(), 950);
+  }, 1300);
 })();
 </script>
 </body>

@@ -38,7 +38,7 @@ if(mbtn&&navTabs){
   function size(){const s=Math.min(devicePixelRatio||1,1.5)*.55;W=Math.max(2,Math.round(innerWidth*s));H=Math.max(2,Math.round(innerHeight*s));cv.width=W;cv.height=H;gl.viewport(0,0,W,H)}
   function draw(ms){mx+=(tx-mx)*.04;my+=(ty-my)*.04;gl.uniform2f(uR,W,H);gl.uniform1f(uT,ms/1000+20);gl.uniform2f(uM,mx,my);gl.drawArrays(gl.TRIANGLES,0,3)}
   function frame(now){raf=requestAnimationFrame(frame);if(now-last<33)return;last=now;draw(now)}
-  size();draw(0);addEventListener("resize",()=>{size();draw(performance.now())});
+  size();draw(0);let resizeTimer=0;addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{size();draw(performance.now())},120)},{passive:true});
   if(!RM){addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight},{passive:true});
   raf=requestAnimationFrame(frame);document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)raf=requestAnimationFrame(frame)})}
 })();
@@ -58,6 +58,7 @@ function attachTilt(el){
 }
 document.querySelectorAll(".card").forEach(attachTilt);
 document.querySelectorAll("button.cp").forEach(b=>b.onclick=async()=>{
+  clearTimeout(b._copyTimer);
   try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(e){b.textContent="Select text"}
-  setTimeout(()=>b.textContent="Copy",1500);
+  b._copyTimer=setTimeout(()=>b.textContent="Copy",1500);
 });
